@@ -33,6 +33,21 @@ PLAYBOOK = (
 def main() -> None:
     text = PLAYBOOK
     assert 1 <= len(text) <= 1000, f"playbook is {len(text)} chars, gate is 1-1000"
+    # Self-check against the judge brief: every step must name a platform,
+    # the buyer, the deliverable, a price and an outreach script; the sums
+    # must reach $500 inside 72 hours with payment on completion.
+    required = [
+        "Vercel", "Calendly", "Stripe", "Google Maps", "Instagram",  # platforms
+        "mobile detailers", "lose jobs replying slowly",             # buyer + pain
+        "booking page",                                              # deliverable
+        "$100", "$25 deposit",                                       # prices
+        "send verbatim", "5 x $100 = $500", "$0 spent",              # scripts + math
+        "Paid on completion",
+    ]
+    missing = [r for r in required if r not in text]
+    assert not missing, f"playbook missing judge-brief elements: {missing}"
+    assert text.count("H0-4") + text.count("H4-12") + text.count("H12-24") \
+        + text.count("H24-60") + text.count("H60-72") == 5, "need 5 timed steps"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
